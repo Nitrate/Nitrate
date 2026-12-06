@@ -270,6 +270,13 @@ def manage_tags(request: HttpRequest, template_name="management/get_tag.html"):
         q_tag = request.POST.get("tags")
         q_action = request.POST.get("a")
         if q_action:
+            perm_action = {"add": "add", "remove": "delete"}.get(q_action)
+            if perm_action is not None:
+                model_name = objs.model._meta.model_name
+                app_label = objs.model._meta.app_label
+                perm = f"{app_label}.{perm_action}_{model_name}tag"
+                if not request.user.has_perm(perm):
+                    return JsonResponseForbidden({"message": "Permission denied."})
             try:
                 _take_action_on_tags(q_action, objs, TestTag.string_to_list(q_tag))
             except (ValueError, RuntimeError) as e:
