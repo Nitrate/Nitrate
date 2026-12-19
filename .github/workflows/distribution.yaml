@@ -17,7 +17,7 @@ jobs:
         ./venv/bin/pip install build
         ./venv/bin/python3 -m build --sdist
     - name: Publish sdist package to PyPI
-      uses: pypa/gh-action-pypi-publish@release/v1
+      uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
       with:
         user: __token__
         password: ${{ secrets.pypi_token }}
